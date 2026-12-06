@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/Task-Text--to--Image_Post--Training-blue.svg?style=flat-square" alt="Task">
 </div>
 
+
 ---
 
 Official repository for **"SALD: Self-Referenced Advantage Learning for Diffusion Models"**.
