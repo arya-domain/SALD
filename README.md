@@ -1,4 +1,23 @@
+# SALD: Self-Referenced Advantage Learning for Diffusion Models
 
+<div align="center">
+  <p><strong><a href="https://aryan-das.netlify.app/">Aryan Das</a><sup>1</sup>, <a href="https://surjo0.github.io/">Surjo Dey</a><sup>2</sup>, <a href="https://www.linkedin.com/in/koushik-biswas-ml">Koushik Biswas</a><sup>3</sup>, <a href="https://swalpa.github.io/">Swalpa Kumar Roy</a><sup>4</sup>,<br><a href="https://scholar.google.com/citations?user=PwgggdIAAAAJ&hl=en">Moloud Abdar</a><sup>5</sup>, <a href="https://iitk.ac.in/arnab-bhattacharya">Arnab Bhattacharya</a><sup>1</sup>, <a href="https://scholar.google.com/citations?user=7x6GZ1EAAAAJ&hl=en">Vinay Kumar Verma</a><sup>1</sup></strong></p>
+  <p><sup>1</sup>IIT Kanpur, India<br><sup>2</sup>Rajiv Gandhi Institute of Petroleum Technology, India<br><sup>3</sup>IIIT Delhi, India<br><sup>4</sup>Tezpur University, India<br><sup>5</sup>The University of Queensland, Australia</p>
+</div>
+
+<div align="center">
+  <a href="https://arxiv.org/abs/2610.01496">
+    <img src="https://img.shields.io/badge/arXiv-2610.01496-b31b1b.svg?style=for-the-badge" alt="arXiv Paper">
+  </a>
+</div>
+
+<div align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-2.14-EE4C2C.svg?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/Diffusers-0.43-FFD21E.svg?style=flat-square" alt="Diffusers">
+  <img src="https://img.shields.io/badge/Accelerate-1.16-0A66C2.svg?style=flat-square" alt="Accelerate">
+  <img src="https://img.shields.io/badge/Task-Text--to--Image_Post--Training-blue.svg?style=flat-square" alt="Task">
+</div>
 
 ---
 
