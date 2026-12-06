@@ -1,0 +1,3 @@
+# Paper defaults (App. training config, Table 1). Hyper-parameters not listed use sald/config.py defaults.
+preset: sana_1.6b_512
+method: sald

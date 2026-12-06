@@ -1,0 +1,4 @@
+# Paper defaults (App. training config, Table 1). Hyper-parameters not listed use sald/config.py defaults.
+preset: flux2_klein_base_4b
+method: sald
+gradient_checkpointing: true

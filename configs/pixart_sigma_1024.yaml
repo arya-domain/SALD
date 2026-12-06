@@ -1,0 +1,3 @@
+# Paper defaults (App. training config, Table 1). Hyper-parameters not listed use sald/config.py defaults.
+preset: pixart_sigma_1024
+method: sald

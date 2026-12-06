@@ -1,0 +1,22 @@
+# Pinned runtime for SALD (Python 3.12). torch / torchvision are installed first by
+# env_preparation.sh from the CUDA wheel index in $TORCH_INDEX (default cu126).
+torch==2.14.1
+torchvision==0.29.1
+diffusers==0.43.0          # Flux2KleinPipeline, SanaPipeline, PixArtSigmaPipeline
+transformers==5.26.0
+accelerate==1.16.0
+huggingface-hub==2.6.0
+safetensors==0.8.0
+tokenizers==0.23.3
+sentencepiece==0.2.3
+protobuf==7.36.2
+beautifulsoup4==4.15.0     # PixArt caption cleaning
+ftfy==6.3.1
+numpy==2.5.4
+pillow==13.0.0
+pyyaml==6.0.4
+# evaluation
+torchmetrics==1.9.0
+torch-fidelity==0.4.0
+open-clip-torch==4.2.2
+scipy==1.18.1
