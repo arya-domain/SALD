@@ -1,7 +1,7 @@
 
 # Dataset_SALD
 
-Image-caption datasets used in the SALD paper (arXiv 2610.01496). Each dataset is stored at a fixed resolution with a train and a val split, and the original files are kept in `full/`.
+Image-caption datasets used in the SALD. Each dataset is stored at a fixed resolution with a train and a val split, and the original files are kept in `full/`.
 
 ## Contents
 
