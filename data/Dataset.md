@@ -1,57 +1,12 @@
----
-pretty_name: Dataset_SALD
-configs:
-- config_name: CUB200
-  data_files:
-  - split: train
-    path: 512_CUB200_train/**
-  - split: val
-    path: 512_CUB200_val/**
-- config_name: Oxford_flower
-  data_files:
-  - split: train
-    path: 512_Oxford_flower_train/**
-  - split: val
-    path: 512_Oxford_flower_val/**
-- config_name: COCO
-  data_files:
-  - split: train
-    path: 512_COCO_train/**
-  - split: val
-    path: 512_COCO_val/**
-- config_name: Flickr8k
-  data_files:
-  - split: train
-    path: 512_Flickr8k_train/**
-  - split: val
-    path: 512_Flickr8k_val/**
-- config_name: Multigen
-  data_files:
-  - split: train
-    path: 512_Multigen_train/**
-  - split: val
-    path: 512_Multigen_val/**
-- config_name: Magick
-  data_files:
-  - split: train
-    path: 1024_Magick_train/**
-  - split: val
-    path: 1024_Magick_val/**
-- config_name: DALLE3
-  data_files:
-  - split: train
-    path: 1024_DALLE3_train/**
-  - split: val
-    path: 1024_DALLE3_val/**
----
-
 # Dataset_SALD
 
-Image-caption datasets used in the SALD paper (arXiv 2610.01496). Each dataset is stored at a fixed resolution with a train and a val split, and the original files are kept in `full/`.
+Image-caption datasets used in the SALD paper (arXiv 2610.01496), stored as parquet with one fixed resolution per dataset.
 
-## Contents
+In the split dropdown, `full` holds every row of every dataset. The other splits are named `<resolution>_<dataset>_<split>`.
 
-| Dataset | Resolution | Folders |
+## Splits
+
+| Dataset | Resolution | Splits |
 |---|---|---|
 | CUB200 | 512 | `512_CUB200_train`, `512_CUB200_val` |
 | Oxford Flower | 512 | `512_Oxford_flower_train`, `512_Oxford_flower_val` |
@@ -61,20 +16,23 @@ Image-caption datasets used in the SALD paper (arXiv 2610.01496). Each dataset i
 | Magick | 1024 | `1024_Magick_train`, `1024_Magick_val` |
 | DALLE3 | 1024 | `1024_DALLE3_train`, `1024_DALLE3_val` |
 
-`full/` holds the original, unprocessed files of all seven datasets, one subfolder each (`full/COCO`, `full/DALLE3`, and so on).
+`full` points at the same parquet files as the splits above, so nothing is stored twice.
 
-Folders are named `<resolution>_<dataset>_<split>`. Inside each one:
+## Columns
 
-```
-512_Oxford_flower_val/
-├── metadata.jsonl          # {"file_name": "images/0000/0000000.jpg", "text": "<caption>"}
-└── images/
-    ├── 0000/0000000.jpg
-    ├── 0000/0000001.jpg
-    └── ...                 # 5000 images per subfolder
-```
+| column | meaning |
+|---|---|
+| `image` | JPEG, square, at the resolution in the split name |
+| `text` | first caption of the image |
+| `captions` | all captions of the image, as a list (one entry when the source has only one) |
+| `dataset` | dataset name |
+| `resolution` | 512 or 1024 |
+| `split` | `train` or `val` |
+| `source_file` | path of the original image inside the source dataset |
 
-Images are resized so the short side equals the resolution, then center-cropped to a square. The val split is a random 10% of each dataset, drawn with seed 0.
+Images are resized so the short side equals the resolution, then center-cropped to a square. COCO keeps its official train and val folders. The other datasets use a random 10% val split, drawn with seed 0. Images without a caption were dropped.
+
+Files are stored as `data/<resolution>_<dataset>_<split>/*.parquet`.
 
 ## Download
 
@@ -84,71 +42,40 @@ Install the tools:
 pip install -U huggingface_hub datasets
 ```
 
-All commands below download into `./Dataset_SALD`. Change `--local-dir` to put it elsewhere.
-
-### Download everything
-
-All seven datasets at both resolutions, plus `full/`:
+### Everything (the `full` split)
 
 ```bash
 hf download surjo0/Dataset_SALD --repo-type dataset --local-dir ./Dataset_SALD
 ```
 
-### Download `full` (original files)
-
-All seven datasets:
-
-```bash
-hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "full/*" --local-dir ./Dataset_SALD
-```
-
-One dataset from `full`, for example COCO:
-
-```bash
-hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "full/COCO/*" --local-dir ./Dataset_SALD
-```
-
-### Download one specific dataset
+### One dataset
 
 Both splits of Oxford Flower:
 
 ```bash
 hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "512_Oxford_flower_*/*" --local-dir ./Dataset_SALD
+  --include "data/512_Oxford_flower_*/*" --local-dir ./Dataset_SALD
 ```
 
-Only the val split:
+One split only:
 
 ```bash
 hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "512_Oxford_flower_val/*" --local-dir ./Dataset_SALD
+  --include "data/512_Oxford_flower_val/*" --local-dir ./Dataset_SALD
 ```
 
-For another dataset, change the folder name: `512_CUB200_*`, `512_COCO_*`, `512_Flickr8k_*`, `512_Multigen_*`, `1024_Magick_*`, `1024_DALLE3_*`.
+For another dataset, change the folder name, for example `data/1024_DALLE3_*/*`.
 
-### Download one resolution
-
-All 512 datasets:
+### One resolution
 
 ```bash
+# all 512 datasets
 hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "512_*/*" --local-dir ./Dataset_SALD
-```
+  --include "data/512_*/*" --local-dir ./Dataset_SALD
 
-All 1024 datasets:
-
-```bash
+# all 1024 datasets
 hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "1024_*/*" --local-dir ./Dataset_SALD
-```
-
-Only the val splits of one resolution:
-
-```bash
-hf download surjo0/Dataset_SALD --repo-type dataset \
-  --include "512_*_val/*" --local-dir ./Dataset_SALD
+  --include "data/1024_*/*" --local-dir ./Dataset_SALD
 ```
 
 ### Same thing in Python
@@ -161,36 +88,42 @@ REPO = "surjo0/Dataset_SALD"
 # everything
 snapshot_download(REPO, repo_type="dataset", local_dir="./Dataset_SALD")
 
-# full only
-snapshot_download(REPO, repo_type="dataset", local_dir="./Dataset_SALD",
-                  allow_patterns=["full/*"])
-
 # one dataset
 snapshot_download(REPO, repo_type="dataset", local_dir="./Dataset_SALD",
-                  allow_patterns=["512_Oxford_flower_*/*"])
+                  allow_patterns=["data/512_Oxford_flower_*/*"])
 
 # one resolution
 snapshot_download(REPO, repo_type="dataset", local_dir="./Dataset_SALD",
-                  allow_patterns=["1024_*/*"])
+                  allow_patterns=["data/1024_*/*"])
 ```
 
-## Load with `datasets`
+## Load
 
-Every dataset is a config with `train` and `val` splits. Each row has an `image` column and a `text` column with the caption.
+Load one split without downloading the others:
 
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("surjo0/Dataset_SALD", "Oxford_flower")   # train + val
-val = load_dataset("surjo0/Dataset_SALD", "COCO", split="val")
-
-print(val[0]["text"])
-val[0]["image"]    # PIL image
+ds = load_dataset(
+    "parquet",
+    data_files={"val": "hf://datasets/surjo0/Dataset_SALD/data/512_Oxford_flower_val/*.parquet"},
+    split="val",
+)
+print(ds[0]["text"])        # first caption
+print(ds[0]["captions"])    # all captions
+ds[0]["image"]              # PIL image
 ```
 
-Config names: `CUB200`, `Oxford_flower`, `COCO`, `Flickr8k`, `Multigen`, `Magick`, `DALLE3`.
+Stream a split (works for `full` too):
+
+```python
+ds = load_dataset("surjo0/Dataset_SALD", split="512_COCO_train", streaming=True)
+print(next(iter(ds))["text"])
+```
+
+`load_dataset("surjo0/Dataset_SALD", split="...")` without `streaming=True` downloads every split before it returns, so use one of the two forms above when you only need one.
 
 ## Notes
 
-- For large downloads, log in first (`hf auth login`) or set `HF_TOKEN` to avoid rate limits.
-- Files in `full/` keep their original licences. Check each source dataset's terms before reuse.
+- Log in (`hf auth login`) or set `HF_TOKEN` for large downloads to avoid rate limits.
+- Check each source dataset's licence before reusing its images.
