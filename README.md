@@ -117,8 +117,8 @@ SALD/
 * **FLUX.2 [klein] base 4B** (1024): [black-forest-labs](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)
 
 ### Datasets
-* **512**: COCO 2017, MultiGen-20M, Flickr8k, CUB-200-2011, Oxford 102 Flowers
-* **1024**: MAGICK, DALL·E 3 1M
+* **512**: COCO 2017, MultiGen-20M, Flickr8k, CUB-200-2011, Oxford 102 Flowers (included for now; see [`data/README.md`](data/README.md))
+* **1024**: MAGICK, DALL·E 3 1M (included for now; see [`data/README.md`](data/README.md))
 * **Demo**: Flickr 1k (included for now; see [`data/README.md`](data/README.md))
 
 ---
@@ -155,7 +155,7 @@ image = pipe("a red bird on a snowy branch").images[0]
 
 - [x] SALD and Base SFT code (512 and 1024)
 - [x] Demo dataset (Flickr 1k)
-- [ ] Paper dataset splits on the Hugging Face Hub
+- [x] Paper dataset splits on the Hugging Face Hub
 
 ---
 
