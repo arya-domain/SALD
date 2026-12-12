@@ -117,8 +117,8 @@ SALD/
 * **FLUX.2 [klein] base 4B** (1024): [black-forest-labs](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)
 
 ### Datasets
-* **512**: COCO 2017, MultiGen-20M, Flickr8k, CUB-200-2011, Oxford 102 Flowers (included for now; see [`data/README.md`](data/README.md))
-* **1024**: MAGICK, DALL·E 3 1M (included for now; see [`data/README.md`](data/README.md))
+* **512**: COCO 2017, MultiGen-20M, Flickr8k, CUB-200-2011, Oxford 102 Flowers (included for now; see [`data/Dataset.md`](data/Dataset.md))
+* **1024**: MAGICK, DALL·E 3 1M (included for now; see [`data/Dataset.md`](data/Dataset.md))
 * **Demo**: Flickr 1k (included for now; see [`data/README.md`](data/README.md))
 
 ---
