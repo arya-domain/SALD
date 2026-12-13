@@ -109,17 +109,15 @@ SALD/
 
 ---
 
-## 🛠️ Supported Models & Datasets
+## 🛠️ Supported Models & Demo Dataset
 
 ### Models
 * **SANA 0.6B / 1.6B** (512, 1024): [Efficient-Large-Model](https://huggingface.co/Efficient-Large-Model)
 * **PixArt-Σ** (512, 1024): [PixArt-alpha](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-512-MS)
 * **FLUX.2 [klein] base 4B** (1024): [black-forest-labs](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)
 
-### Datasets
-* **512**: COCO 2017, MultiGen-20M, Flickr8k, CUB-200-2011, Oxford 102 Flowers (included for now; see [`data/Dataset.md`](data/Dataset.md))
-* **1024**: MAGICK, DALL·E 3 1M (included for now; see [`data/Dataset.md`](data/Dataset.md))
-* **Demo**: Flickr 1k (included for now; see [`data/README.md`](data/README.md))
+### Dataset
+* **Demo**: Flickr 1k, 1,000 images × 5 captions (see [`data/README.md`](data/README.md))
 
 ---
 
@@ -155,7 +153,6 @@ image = pipe("a red bird on a snowy branch").images[0]
 
 - [x] SALD and Base SFT code (512 and 1024)
 - [x] Demo dataset (Flickr 1k)
-- [x] Paper dataset splits on the Hugging Face Hub
 
 ---
 

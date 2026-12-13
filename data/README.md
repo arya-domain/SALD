@@ -15,10 +15,11 @@
 .venv/bin/python data/prepare_flickr1k.py --out data/flickr1k
 ```
 
-## Paper datasets (coming soon)
-| Resolution | Dataset | Split |
-| :--- | :--- | :--- |
-| 512 | COCO 2017 | train / val2017 |
-| 512 | MultiGen-20M | train / COCO val2017 |
-| 512 | Flickr8k, CUB-200-2011, Oxford 102 Flowers | 80 / 20 |
-| 1024 | MAGICK, DALL·E 3 1M | 80 / 20 |
+## Train on the demo dataset
+```bash
+DATA=data/flickr1k bash run.sh
+```
+Trains SALD on SANA 0.6B (512), then evaluates on `caption_val.json`. Results go to `results/flickr1k/`. For a quick check, lower the number of steps:
+```bash
+DATA=data/flickr1k STEPS=100 EVAL=0 bash run.sh
+```

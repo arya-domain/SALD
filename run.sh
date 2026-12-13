@@ -2,9 +2,9 @@
 # Train (and evaluate) every (model, method) combination sequentially.
 #
 #   DATA=data/flickr1k bash run.sh                                   # SALD, SANA 0.6B 512, all visible GPUs
-#   DATA=data/coco MODELS="sana_0.6b_512 pixart_sigma_512" METHODS="sft sald" bash run.sh
-#   DATA=data/coco GPUS=4,5,6,7 STEPS=2000 EVAL=0 bash run.sh
-#   DATA=data/coco bash run.sh --tau 0.1 --delta_max 100              # extra flags go to sald.train
+#   DATA=data/flickr1k MODELS="sana_0.6b_512 pixart_sigma_512" METHODS="sft sald" bash run.sh
+#   DATA=data/flickr1k GPUS=4,5,6,7 STEPS=2000 EVAL=0 bash run.sh
+#   DATA=data/flickr1k bash run.sh --tau 0.1 --delta_max 100              # extra flags go to sald.train
 #
 # Results go to results/<dataset>/<model>/<method>/ (one directory per combination); an
 # interrupted run resumes from its latest checkpoint, a finished one is skipped (FORCE=1 deletes it and retrains).
